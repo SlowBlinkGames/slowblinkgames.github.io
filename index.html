@@ -15,7 +15,6 @@
 <meta property="og:image:alt" content="Slow Blink Games">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="brand/avatar.svg" type="image/svg+xml">
 <link rel="icon" href="brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +36,6 @@
   }
   :root {
     --bg: #111111;
-    --card: #1b1b1b;
     --line: #2a2a2a;
     --orange: #F7891F;
     --text: #f2ede6;
@@ -57,7 +55,7 @@
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 
   header { text-align: center; padding: 72px 0 40px; }
-  .mark { width: min(220px, 55vw); height: auto; display: block; margin: 0 auto 24px; }
+  .mark { width: min(220px, 55vw); height: auto; display: block; margin: 0 auto 28px; }
   h1 {
     font-family: Fredoka, Nunito, sans-serif;
     font-weight: 600;
@@ -110,27 +108,7 @@
 <body>
 <div class="wrap">
   <header>
-    <svg class="mark" viewBox="0 0 610 600" role="img" aria-label="Slow Blink Games">
-      <defs>
-        <mask id="eyeMask">
-          <rect width="610" height="600" fill="#fff"/>
-          <path d="M482 144 Q497 158 512 144 Q497 158 482 144 Z" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-            <animate attributeName="d" dur="9s" begin="2s" repeatCount="indefinite"
-              keyTimes="0;0.82;0.88;0.94;1" calcMode="spline"
-              keySplines="0 0 1 1;.6 0 .4 1;.6 0 .4 1;0 0 1 1"
-              values="M482 144 Q497 158 512 144 Q497 158 482 144 Z;M482 144 Q497 158 512 144 Q497 158 482 144 Z;M482 144 Q497 124 512 144 Q497 158 482 144 Z;M482 144 Q497 158 512 144 Q497 158 482 144 Z;M482 144 Q497 158 512 144 Q497 158 482 144 Z"/>
-          </path>
-        </mask>
-      </defs>
-      <g fill="#F7891F">
-        <path fill="none" stroke="#F7891F" stroke-width="56" stroke-linecap="round"
-          d="M288 150 C220 146 160 172 160 226 C160 280 230 300 262 350 C284 384 290 420 288 450 C284 510 240 532 180 532 C100 532 48 490 48 430 C48 370 96 336 140 344 C180 352 190 400 160 418 C140 430 124 420 126 404"/>
-        <path fill-rule="evenodd" mask="url(#eyeMask)"
-          d="M356 560 Q340 560 340 544 L340 118 L372 50 Q382 32 392 50 L412 96 L448 62 Q462 50 466 68 L474 106 Q510 120 530 160 Q542 178 532 192 Q520 214 500 220 C540 236 552 268 550 300 C548 330 530 350 506 356 C560 368 590 410 590 460 C590 520 546 560 490 560 Z
-             M396 272 L440 272 C470 272 488 290 488 308 C488 326 470 344 440 344 L396 344 Z
-             M396 398 L464 398 C504 398 530 422 530 454 C530 486 504 506 464 506 L396 506 Z"/>
-      </g>
-    </svg>
+    <img class="mark" src="brand/logo-440.webp" srcset="brand/logo-440.webp 440w, brand/logo-660.webp 660w" sizes="220px" width="440" height="527" alt="Slow Blink Games">
     <h1>SLOW BLINK</h1>
     <div class="games-word">GAMES</div>
     <p class="tagline">A small indie studio making games with care.</p>
