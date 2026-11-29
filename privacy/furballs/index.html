@@ -86,6 +86,10 @@
     color: var(--muted);
     font-size: 14px;
   }
+  .docs { margin-bottom: 8px; }
+  .docs a { color: var(--orange); text-decoration: none; }
+  .docs [aria-current] { color: var(--text); }
+  .docs .sep { margin: 0 10px; }
 </style>
 </head>
 <body>
@@ -242,7 +246,10 @@
     Email: <a href="mailto:hello@slowblinkgames.com">hello@slowblinkgames.com</a></p>
   </main>
 
-  <footer>© 2026 Slow Blink Games</footer>
+  <footer>
+    <nav class="docs"><span aria-current="page">Privacy Policy</span><span class="sep">·</span><a href="/terms/furballs/">Terms of Service</a></nav>
+    <div>© 2026 Slow Blink Games</div>
+  </footer>
 </div>
 </body>
 </html>
