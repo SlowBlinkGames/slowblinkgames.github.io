@@ -140,6 +140,29 @@
   .shots img { width: 200px; border-radius: 14px; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
   .shots.dragging { scroll-snap-type: none; }
   .shots.dragging a { cursor: grabbing; }
+  .gallery { position: relative; }
+  .scroll-btn { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .scroll-btn {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: calc(50% - 6px);
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(17, 17, 17, .85);
+      color: var(--orange);
+      cursor: pointer;
+    }
+    .scroll-btn[hidden] { display: none; }
+    .scroll-btn.prev { left: 8px; }
+    .scroll-btn.next { right: 8px; }
+    .scroll-btn svg { width: 20px; height: 20px; }
+  }
 
   .about { max-width: 720px; }
   .lead { font-size: 19px; margin: 40px 0 0; }
@@ -219,13 +242,17 @@
 
     <a class="store" href="https://play.google.com/store/apps/details?id=com.slowblinkgames.furballs"><img src="../../brand/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
 
-    <div class="shots">
-      <a href="screens/merge-grow-720.webp"><img src="screens/merge-grow-360.webp" srcset="screens/merge-grow-360.webp 360w, screens/merge-grow-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Merge and grow"></a>
-      <a href="screens/splash-720.webp"><img src="screens/splash-360.webp" srcset="screens/splash-360.webp 360w, screens/splash-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Make a splash" loading="lazy"></a>
-      <a href="screens/bark-720.webp"><img src="screens/bark-360.webp" srcset="screens/bark-360.webp 360w, screens/bark-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Crack the bark" loading="lazy"></a>
-      <a href="screens/levels-720.webp"><img src="screens/levels-360.webp" srcset="screens/levels-360.webp 360w, screens/levels-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="90+ tricky levels" loading="lazy"></a>
-      <a href="screens/gravity-720.webp"><img src="screens/gravity-360.webp" srcset="screens/gravity-360.webp 360w, screens/gravity-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Gravity flips" loading="lazy"></a>
-      <a href="screens/skins-720.webp"><img src="screens/skins-360.webp" srcset="screens/skins-360.webp 360w, screens/skins-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Collect cool skins" loading="lazy"></a>
+    <div class="gallery">
+      <button class="scroll-btn prev" type="button" aria-label="Previous screenshots" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="scroll-btn next" type="button" aria-label="Next screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="shots">
+        <a href="screens/merge-grow-720.webp"><img src="screens/merge-grow-360.webp" srcset="screens/merge-grow-360.webp 360w, screens/merge-grow-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Merge and grow"></a>
+        <a href="screens/splash-720.webp"><img src="screens/splash-360.webp" srcset="screens/splash-360.webp 360w, screens/splash-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Make a splash" loading="lazy"></a>
+        <a href="screens/bark-720.webp"><img src="screens/bark-360.webp" srcset="screens/bark-360.webp 360w, screens/bark-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Crack the bark" loading="lazy"></a>
+        <a href="screens/levels-720.webp"><img src="screens/levels-360.webp" srcset="screens/levels-360.webp 360w, screens/levels-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="90+ tricky levels" loading="lazy"></a>
+        <a href="screens/gravity-720.webp"><img src="screens/gravity-360.webp" srcset="screens/gravity-360.webp 360w, screens/gravity-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Gravity flips" loading="lazy"></a>
+        <a href="screens/skins-720.webp"><img src="screens/skins-360.webp" srcset="screens/skins-360.webp 360w, screens/skins-720.webp 720w" sizes="(max-width: 560px) 62vw, 200px" width="360" height="640" alt="Collect cool skins" loading="lazy"></a>
+      </div>
     </div>
 
     <div class="about">
@@ -294,6 +321,18 @@
     event.preventDefault();
     event.stopPropagation();
   }, true);
+
+  const prev = document.querySelector(".scroll-btn.prev");
+  const next = document.querySelector(".scroll-btn.next");
+  const updateButtons = () => {
+    prev.hidden = shots.scrollLeft <= 1;
+    next.hidden = shots.scrollLeft + shots.clientWidth >= shots.scrollWidth - 1;
+  };
+  prev.addEventListener("click", () => shots.scrollBy({ left: -shots.clientWidth * 0.8, behavior: "smooth" }));
+  next.addEventListener("click", () => shots.scrollBy({ left: shots.clientWidth * 0.8, behavior: "smooth" }));
+  shots.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
 </script>
 </body>
 </html>
