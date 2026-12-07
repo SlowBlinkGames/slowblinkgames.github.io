@@ -36,6 +36,7 @@
   }
   :root {
     --bg: #111111;
+    --card: #1a1a1a;
     --line: #2a2a2a;
     --orange: #F7891F;
     --text: #f2ede6;
@@ -82,14 +83,41 @@
     margin: 0 0 16px;
   }
   section { padding: 32px 0; }
-  .badge {
-    display: inline-block;
-    font-size: 13px;
+  .game-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .game-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .game-icon { width: 96px; height: auto; flex: none; border-radius: 22px; display: block; }
+  .game-name {
+    display: block;
+    font-family: Fredoka, Nunito, sans-serif;
     font-weight: 600;
+    font-size: 26px;
     color: var(--orange);
-    border: 1px solid var(--orange);
-    border-radius: 999px;
-    padding: 2px 12px;
+    line-height: 1.2;
+  }
+  .game-desc { display: block; color: var(--muted); margin-top: 4px; }
+  .game-more { display: block; color: var(--orange); font-weight: 600; font-size: 15px; margin-top: 8px; }
+  .game-store { flex: none; }
+  .game-store img { width: 160px; height: auto; display: block; }
+  @media (max-width: 640px) {
+    .game-card { flex-direction: column; align-items: stretch; gap: 16px; }
+    .game-link { align-items: flex-start; gap: 16px; }
+    .game-icon { width: 72px; border-radius: 16px; }
+    .game-store { align-self: flex-start; }
   }
 
   .contact p { margin: 0; color: var(--muted); }
@@ -116,7 +144,17 @@
 
   <section>
     <h2>Games</h2>
-    <span class="badge">Coming soon</span>
+    <article class="game-card">
+      <a class="game-link" href="/games/furballs/">
+        <img class="game-icon" src="games/furballs/icon-256.webp" width="256" height="256" alt="">
+        <span>
+          <span class="game-name">Fur Balls</span>
+          <span class="game-desc">Drop, merge and grow fluffy balls in a cozy physics puzzle with levels to beat.</span>
+          <span class="game-more">More about the game →</span>
+        </span>
+      </a>
+      <a class="game-store" href="https://play.google.com/store/apps/details?id=com.slowblinkgames.furballs"><img src="brand/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+    </article>
   </section>
 
   <section class="contact">
